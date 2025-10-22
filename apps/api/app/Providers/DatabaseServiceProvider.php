@@ -33,14 +33,14 @@ class DatabaseServiceProvider extends ServiceProvider
             return $this->string($column, 12)->primary();
         });
 
+        // Override foreignId() to use NanoID columns
+        Blueprint::macro('foreignId', function (string $column) {
+            return $this->string($column, 12)->index();
+        });
+
         // Add autoIncrementId() for pivot tables and special cases
         Blueprint::macro('autoIncrementId', function (string $column = 'id') {
             return $this->bigIncrements($column);
-        });
-
-        // Add foreignNanoId() for foreign key columns
-        Blueprint::macro('foreignNanoId', function (string $column) {
-            return $this->string($column, 12);
         });
     }
 }
