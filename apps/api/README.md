@@ -281,6 +281,102 @@ DB_PASSWORD=secret
 
 ---
 
+## API Documentation
+
+### Auto-Generated Documentation (Scramble)
+
+The API uses **[Scramble](https://scramble.dedoc.co/)** for automatic OpenAPI/Swagger documentation generation.
+
+**Features:**
+
+- ✅ Auto-discovers all API routes from Laravel routes
+- ✅ Extracts validation rules from FormRequest classes
+- ✅ Uses PHPDoc comments for descriptions
+- ✅ Interactive Swagger UI playground
+- ✅ Zero configuration required
+
+**Access Documentation:**
+
+```
+http://localhost:3031/docs/api
+```
+
+**How It Works:**
+
+Scramble automatically reads your code to generate documentation:
+
+```php
+// app/Auth/Controllers/RegisterController.php
+class RegisterController extends Controller
+{
+    /**
+     * Register a new user.
+     *
+     * Creates a new Account Holder or Brand Admin user and sends
+     * a verification email automatically.
+     *
+     * @tags Authentication
+     */
+    public function __invoke(RegisterRequest $request): JsonResponse
+    {
+        // Validation rules are auto-extracted from RegisterRequest
+        // Response structure is inferred from the return statement
+    }
+}
+```
+
+**Adding Custom Annotations (Optional):**
+
+For more control over documentation:
+
+```php
+use Dedoc\Scramble\Attributes\Response;
+
+class RegisterController extends Controller
+{
+    /**
+     * Register a new user
+     *
+     * @tags Authentication
+     * @operationId registerUser
+     */
+    #[Response(content: ['message' => 'string', 'user' => 'object'], status: 201)]
+    public function __invoke(RegisterRequest $request): JsonResponse
+    {
+        // ...
+    }
+}
+```
+
+**Configuration (Optional):**
+
+Publish config for customization:
+
+```bash
+php artisan vendor:publish --tag=scramble-config
+```
+
+Edit `config/scramble.php` to customize:
+
+```php
+return [
+    'info' => [
+        'title' => 'ManorSteward API',
+        'description' => 'Digital butler platform API for luxury hotels',
+        'version' => '1.0.0',
+    ],
+];
+```
+
+**Benefits:**
+
+- Documentation stays in sync with code automatically
+- No manual OpenAPI spec maintenance
+- Interactive testing playground for developers
+- Standard OpenAPI format (can export to other tools)
+
+---
+
 ## Tests
 
 ### Test Organization
