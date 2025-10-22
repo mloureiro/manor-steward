@@ -34,19 +34,15 @@ ManorSteward bridges this gap by capturing, remembering, and anticipating guest 
 - Differentiate through authentic, data-driven guest experiences
 - Multi-property management with brand-level coordination
 
-**For Guests:**
+**For Account Holders (Travelers & Organizers):**
 
 - Mobile-first preference management (set once, experience everywhere)
+- Manage multiple guests (self, family, friends, companions, clients)
+- Create guest profiles and set their preferences
+- Invite guests to manage their own preferences (optional shared access)
 - Priority-based preferences with graceful fallbacks
-- Multilingual support for international travelers
+- Multilingual support for international guests
 - Version history across stays
-- Authorize representatives to manage preferences on their behalf
-
-**For Guest Representatives:**
-
-- Manage preferences for multiple guests (e.g., executive assistants, travel agents, family members)
-- Create new guest profiles and set their preferences
-- Request access to manage existing guests (requires guest approval)
 
 **For Hotel Staff:**
 
@@ -97,28 +93,39 @@ ManorSteward supports a hierarchical role system designed for multi-property lux
 - **General Staff**: Read-only access to all guests in the hotel (housekeeping, cleaners, room preparation)
 - All access logged in audit trail
 
-### Guest Level
+### Account Holder/Guest Level
 
-**Guest**
+**Account Holder**
 
-- The person visiting the hotel
-- Can view and edit their own preferences
-- Can authorize Guest Representatives to manage their preferences
-- May never directly use the app (preferences managed by Representative)
+- Registered account with login credentials
+- Manages bookings and guests
+- Can create **Guests** (people who will stay at hotels):
+  - Themselves
+  - Family members
+  - Friends, companions
+  - Anyone they're booking for
+- Sets preferences for all guests they manage
+- Can invite guests to manage their own preferences (shared access)
+- Examples: Individual travelers, executive assistants, travel agents, family organizers
+- **UI Note**: In Account Holder interfaces, guests are displayed as "Travelers"
 
-**Guest Representative**
+**Guests** (People Staying at Hotels)
 
-- Sets preferences on behalf of one or more guests
-- Can create new guest profiles (no permission required)
-- Must be invited by guest to manage existing guest profiles
-- Examples: Executive assistants, travel agents, family members, personal staff
+- Person who will actually visit/stay at the property
+- May or may not have a linked Account Holder account
+- **Unlinked Guests**: Preferences managed entirely by the Account Holder who created them
+- **Linked Guests**: Can be invited to manage their own preferences
+  - Account Holder creates guest and sends invitation
+  - Guest accepts, gains their own Account Holder access to edit their preferences
+  - Original Account Holder maintains access (shared management)
 - All actions logged in audit trail
+- **UI Note**: Hotel staff interfaces display these as "Guests"; Account Holder interfaces display them as "Travelers"
 
 ### Security & Privacy
 
 - **VIP Protection**: Hotel Managers control which Staff can access which Guests (celebrity privacy)
 - **Audit Logging**: All preference views and changes tracked with actor information
-- **Guest Authorization**: Existing guests must explicitly authorize Representatives
+- **Guest Authorization**: Account Holders can invite guests to manage their own preferences (shared access)
 - **Multi-tenancy**: Property data isolation
 
 ---

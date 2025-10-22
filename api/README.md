@@ -40,23 +40,24 @@ This API powers the hierarchical preference management system that enables luxur
     - **Brand Admin**: Manages brand and its hotels
     - **Hotel Manager**: Manages assigned hotel(s) schemas
     - **Hotel Staff** (Assigned/General): Read-only guest preference access
-    - **Guest**: Manages own preferences
-    - **Guest Representative**: Manages preferences for authorized guests
+    - **Account Holder**: Manages guests and preferences
 - Multi-tenancy with property data isolation
 - Audit logging for all preference access and modifications
 
-### User Preferences
+### Account Holder & Guest Management
 
-- Store guest/user selected preferences
+- **Account Holders**: Registered accounts that manage bookings and guests
+- **Guests**: People who will stay at hotels (may or may not have Account Holder accounts)
+- Account Holders can create unlimited guests (self, family, friends, clients)
+- Account Holders can invite guests to manage their own preferences (shared access)
+- **UI Note**: Account Holder interfaces display guests as "Travelers"; Hotel staff interfaces display them as "Guests"
+
+### Preferences
+
+- Store guest preferences for all field types
 - Priority-based fallbacks for single-select fields
 - Version history/snapshots
-
-### Guest Representatives
-
-- Manage preferences on behalf of guests
-- Can create new guest profiles (no authorization required)
-- Must be invited to manage existing guest profiles
-- All actions logged in audit trail
+- Shared management: Original Account Holder + invited guest both have access
 
 ### Staff Access
 
