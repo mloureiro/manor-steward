@@ -1,55 +1,80 @@
 # ManorSteward App
 
-NextJS-based frontend application for ManorSteward CMS.
+**Next.js 14 mobile-first frontend for the ManorSteward digital butler platform.**
 
-## Initial Setup
+This application provides two distinct interfaces: an **Admin Panel** for managing preference configurations and an **End-User Experience** for guests to set their personal preferences.
 
-If this is a fresh setup without NextJS installed yet:
+---
+
+## Tech Stack
+
+- **Framework**: Next.js 14 with App Router
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **Design**: Mobile-first, responsive
+- **Infrastructure**: Docker
+
+---
+
+## Core Capabilities
+
+### Admin Panel
+
+- Manage configuration groups (hierarchical)
+- Manage configuration items/leaves
+- Create and manage custom field types
+- View analytics on preference trends
+- Breaking change warnings
+
+### End-User Preferences
+
+- Browse preference hierarchy
+- Set personal preferences with various field types
+- Priority-based fallbacks for single-select preferences
+- Multi-language support
+- Version history
+
+### Field Types
+
+Support for various input types including:
+
+- Number, text, boolean
+- Slider/range
+- Single-select (with priority ordering)
+- Multi-select
+- Color picker
+- Custom admin-defined types
+
+---
+
+## Quick Start
 
 ```bash
-# From the project root
-bash app/init-nextjs.sh
+# From project root
+docker-compose up -d
+
+# Access app container
+docker-compose exec app sh
+
+# Install dependencies (if not already installed)
+npm install
 ```
 
-This will create a fresh NextJS application with TypeScript, Tailwind CSS, and App Router in the `app/` directory.
+---
 
-## Configuration
+## Development
 
-1. Copy `.env.example` to `.env.local` (done automatically by init script):
-
-   ```bash
-   cp .env.example .env.local
-   ```
-
-2. The environment variables are pre-configured for Docker:
-   - API URL: Points to the Laravel API service
-   - App name: ManorSteward
-
-## Running with Docker
-
-From the project root:
+The app runs with hot module replacement in development mode.
 
 ```bash
-# Start all services
-docker-compose up -d
+# App is automatically started by Docker
+# Access at: http://localhost:3030
 
 # View logs
 docker-compose logs -f app
 
-# Stop services
-docker-compose down
-```
-
-## Development
-
-The NextJS app runs with hot module replacement enabled, so changes will be reflected immediately.
-
-```bash
-# Access the container shell
-docker-compose exec app sh
-
-# Install new packages
-docker-compose exec app npm install [package-name]
+# Install packages
+docker-compose exec app npm install <package-name>
 
 # Run linting
 docker-compose exec app npm run lint
@@ -58,26 +83,17 @@ docker-compose exec app npm run lint
 docker-compose exec app npm run build
 ```
 
-## App URL
+---
 
-The application is accessible at: `http://localhost:3000`
+## Environment Variables
 
-## Directory Structure
-
-```
-app/
-├── src/
-│   ├── app/           # App Router pages and layouts
-│   ├── components/    # React components
-│   └── lib/          # Utility functions and helpers
-├── public/           # Static assets
-└── Dockerfile        # Docker configuration
+```env
+# .env.local
+NEXT_PUBLIC_API_URL=http://localhost:3031
 ```
 
-## Features
+---
 
-- TypeScript for type safety
-- Tailwind CSS for styling
-- App Router (NextJS 13+)
-- ESLint for code quality
-- Automatic API connection to Laravel backend
+## Next Steps
+
+For implementation planning, component architecture, and state management decisions, these will be defined during the implementation phase.
