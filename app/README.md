@@ -16,6 +16,7 @@ This will create a fresh NextJS application with TypeScript, Tailwind CSS, and A
 ## Configuration
 
 1. Copy `.env.example` to `.env.local` (done automatically by init script):
+
    ```bash
    cp .env.example .env.local
    ```
