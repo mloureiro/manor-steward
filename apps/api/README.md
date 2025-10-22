@@ -11,8 +11,102 @@ This API powers the hierarchical preference management system that enables luxur
 - **Framework**: Laravel 10
 - **Language**: PHP 8.2
 - **Database**: MariaDB 10.11
-- **Architecture**: CQRS with command-based permission checks
+- **Architecture**: Domain-first with single-action controllers
 - **Infrastructure**: Docker
+
+---
+
+## Architecture
+
+### Domain-First Structure
+
+The API is organized by domain/feature rather than technical layers:
+
+```
+app/
+├── Auth/
+│   ├── Controllers/
+│   ├── Exceptions/
+│   ├── Requests/
+│   └── tests/
+├── Preferences/
+│   ├── Controllers/
+│   ├── Exceptions/
+│   └── tests/
+└── Hotels/
+    └── ...
+```
+
+**Benefits:**
+
+- All related code lives together
+- Easy to find and understand features
+- Clear feature boundaries
+- Scales well as the application grows
+
+### Single-Action Controllers
+
+Each controller handles **one and only one** action using Laravel's invokable controller pattern:
+
+```php
+class RegisterController extends Controller
+{
+    public function __invoke(RegisterRequest $request): JsonResponse
+    {
+        // Single responsibility: handle user registration
+        $user = User::create([...]);
+        event(new Registered($user));
+        return response()->json([...], 201);
+    }
+}
+```
+
+**Benefits:**
+
+- Single Responsibility Principle enforced at the controller level
+- Clear naming: `RegisterController`, `VerifyEmailController`, `ResendVerificationController`
+- Easy to test: one controller = one test suite
+- No method naming confusion: always `__invoke()`
+- Self-documenting: controller name describes what it does
+
+**Route Definition:**
+
+```php
+Route::post('/auth/register', RegisterController::class);
+Route::get('/auth/verify-email/{id}/{hash}', VerifyEmailController::class);
+```
+
+### Exception-Based Error Handling
+
+All error responses use typed exceptions with error codes:
+
+```php
+// Generic HTTP exceptions
+throw new ForbiddenException('ACCESS_DENIED', 'You do not have permission');
+
+// Domain-specific exceptions
+throw new EmailAlreadyVerifiedException($user->email);
+```
+
+**Response format:**
+
+```json
+{
+    "code": "EMAIL_ALREADY_VERIFIED",
+    "message": "Email has already been verified.",
+    "meta": {
+        "email": "user@example.com"
+    }
+}
+```
+
+**Benefits:**
+
+- Client-friendly error codes
+- Consistent error format across the API
+- Easy to test (can assert exceptions)
+- Centralized error handling in `Handler.php`
+- Rich context via `meta` field
 
 ---
 
@@ -34,7 +128,7 @@ This API powers the hierarchical preference management system that enables luxur
 
 ### Permission System
 
-- Granular permission checks per command/action
+- Granular permission checks per action/endpoint
 - Hierarchical role-based access:
     - **Super Admin**: Full platform access
     - **Brand Admin**: Manages brand and its hotels

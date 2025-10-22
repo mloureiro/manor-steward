@@ -176,9 +176,9 @@ Full internationalization support with clean separation between properties, perf
 - Validation rules: Min/max ranges, custom constraints
 - Conditional visibility: Show/hide fields based on other selections
 
-### CQRS Architecture with Granular Permissions
+### Single-Action Controllers with Granular Permissions
 
-Command-based architecture with per-command permission checks, enabling fine-grained access control for staff roles.
+Each controller handles one specific action (invokable pattern), with per-action permission checks enabling fine-grained access control for staff roles.
 
 ### Analytics Ready
 
