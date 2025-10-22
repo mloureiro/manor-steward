@@ -306,7 +306,11 @@ class EmailVerificationTest extends TestCase
 
         $response->assertStatus(409)
             ->assertJson([
-                'message' => 'Email address already verified.',
+                'code' => 'EMAIL_ALREADY_VERIFIED',
+                'message' => 'Email has already been verified.',
+                'meta' => [
+                    'email' => 'test@example.com',
+                ],
             ]);
     }
 

@@ -2,6 +2,7 @@
 
 namespace App\Auth\Controllers;
 
+use App\Auth\Exceptions\EmailAlreadyVerifiedException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -11,7 +12,7 @@ class ResendVerificationController extends Controller
     public function __invoke(Request $request): JsonResponse
     {
         if ($request->user()->hasVerifiedEmail()) {
-            return response()->json(['message' => 'Email address already verified.'], 409);
+            throw new EmailAlreadyVerifiedException($request->user()->email);
         }
 
         $request->user()->sendEmailVerificationNotification();

@@ -2,7 +2,9 @@
 
 namespace App\Exceptions;
 
+use App\Exceptions\Http\HttpException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use Illuminate\Http\Request;
 use Throwable;
 
 class Handler extends ExceptionHandler
@@ -27,6 +29,25 @@ class Handler extends ExceptionHandler
     {
         $this->reportable(function (Throwable $e) {
             //
+        });
+
+        $this->renderable(function (HttpException $e, Request $request) {
+            if ($request->expectsJson()) {
+                $response = [
+                    'code' => $e->getErrorCode(),
+                    'message' => $e->getMessage(),
+                ];
+
+                if ($errors = $e->getErrors()) {
+                    $response['errors'] = $errors;
+                }
+
+                if ($meta = $e->getMeta()) {
+                    $response['meta'] = $meta;
+                }
+
+                return response()->json($response, $e->getStatusCode());
+            }
         });
     }
 }

@@ -2,6 +2,8 @@
 
 namespace App\Auth\Controllers;
 
+use App\Auth\Exceptions\EmailAlreadyVerifiedException;
+use App\Auth\Exceptions\InvalidVerificationLinkException;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -16,15 +18,12 @@ class VerifyEmailController extends Controller
 
         // Verify hash matches user email
         if (!hash_equals(sha1($user->email), (string) $request->route('hash'))) {
-            return response()->json(['message' => 'Invalid verification link.'], 403);
+            throw new InvalidVerificationLinkException();
         }
 
         // Check if already verified
         if ($user->hasVerifiedEmail()) {
-            return response()->json([
-                'message' => 'Email already verified.',
-                'user' => $user->toApiArray(),
-            ], 200);
+            throw new EmailAlreadyVerifiedException($user->email);
         }
 
         // Mark email as verified
