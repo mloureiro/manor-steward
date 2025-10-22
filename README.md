@@ -147,7 +147,7 @@ ManorSteward/
 │   ├── database/     # Migrations and seeders
 │   ├── docker/       # Docker configuration (nginx, supervisor)
 │   └── routes/       # API routes
-├── app/              # Next.js frontend
+├── app/              # Next.js web app
 │   ├── src/          # Source code
 │   │   └── app/      # App Router pages
 │   └── public/       # Static assets
@@ -188,7 +188,7 @@ Track preference trends, identify unmet needs, and discover opportunities for se
 **For detailed technical documentation:**
 
 - [Backend Architecture & API](./api/README.md)
-- [Frontend Implementation](./app/README.md)
+- [Web App Implementation](./app/README.md)
 
 ## Quick Start
 
@@ -208,8 +208,8 @@ docker-compose exec api php artisan migrate
 # 4. Install frontend dependencies
 docker-compose exec app npm install
 
-# 5. Access the application
-# APP: http://localhost:3030
+# 5. Access the platform
+# Web App: http://localhost:3030
 # API: http://localhost:3031
 ```
 
@@ -223,7 +223,7 @@ Edit `.env` for database credentials, ports, and API URLs. See detailed setup in
 docker-compose exec api php artisan <command>
 docker-compose exec api composer require <package>
 
-# Next.js Frontend
+# Next.js Web App
 docker-compose exec app npm install <package>
 docker-compose exec app npm run lint
 
@@ -235,4 +235,4 @@ docker-compose exec api php artisan migrate
 **Detailed development workflows, testing strategies, and architecture documentation:**
 
 - [Backend Development Guide](./api/README.md)
-- [Frontend Development Guide](./app/README.md)
+- [Web App Development Guide](./app/README.md)
