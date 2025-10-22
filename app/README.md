@@ -1,8 +1,8 @@
-# ManorSteward App
+# ManorSteward Web App
 
-**Next.js 14 mobile-first frontend for the ManorSteward digital butler platform.**
+**Next.js 14 mobile-first web app for the ManorSteward digital butler platform.**
 
-This application provides two distinct interfaces: an **Admin Panel** for managing preference configurations and an **End-User Experience** for guests to set their personal preferences.
+This web app provides two distinct interfaces: an **Admin Panel** for managing preference configurations and an **End-User Experience** for guests to set their personal preferences.
 
 ---
 
@@ -64,10 +64,10 @@ npm install
 
 ## Development
 
-The app runs with hot module replacement in development mode.
+The web app runs with hot module replacement in development mode.
 
 ```bash
-# App is automatically started by Docker
+# Web app is automatically started by Docker
 # Access at: http://localhost:3030
 
 # View logs
