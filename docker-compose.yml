@@ -1,0 +1,83 @@
+version: '3.8'
+
+services:
+  # MariaDB Database
+  db:
+    image: mariadb:10.11
+    container_name: manorsteward_db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:-manorsteward}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root}
+      MYSQL_USER: ${DB_USERNAME:-manorsteward}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-secret}
+    ports:
+      - "${DB_PORT:-3306}:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - manorsteward
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  # Laravel API
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: manorsteward_api
+    restart: unless-stopped
+    working_dir: /var/www
+    volumes:
+      - ./api:/var/www
+      - ./api/docker/nginx/nginx.conf:/etc/nginx/nginx.conf
+      - ./api/docker/nginx/conf.d:/etc/nginx/conf.d
+    ports:
+      - "${API_PORT:-8000}:80"
+    environment:
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: ${DB_DATABASE:-manorsteward}
+      DB_USERNAME: ${DB_USERNAME:-manorsteward}
+      DB_PASSWORD: ${DB_PASSWORD:-secret}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - manorsteward
+
+  # NextJS App
+  app:
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+      target: development
+    container_name: manorsteward_app
+    restart: unless-stopped
+    working_dir: /app
+    volumes:
+      - ./app:/app
+      - /app/node_modules
+      - /app/.next
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    environment:
+      NODE_ENV: development
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+    depends_on:
+      - api
+    networks:
+      - manorsteward
+    command: npm run dev
+
+networks:
+  manorsteward:
+    driver: bridge
+
+volumes:
+  db_data:
+    driver: local

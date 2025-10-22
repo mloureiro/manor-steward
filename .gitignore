@@ -1,0 +1,69 @@
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Docker volumes
+db_data/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Laravel (api/)
+api/vendor/
+api/node_modules/
+api/.env
+api/.env.backup
+api/.phpunit.result.cache
+api/Homestead.json
+api/Homestead.yaml
+api/npm-debug.log
+api/yarn-error.log
+api/storage/*.key
+api/storage/app/*
+!api/storage/app/.gitignore
+api/storage/framework/cache/*
+!api/storage/framework/cache/.gitignore
+api/storage/framework/sessions/*
+!api/storage/framework/sessions/.gitignore
+api/storage/framework/testing/*
+!api/storage/framework/testing/.gitignore
+api/storage/framework/views/*
+!api/storage/framework/views/.gitignore
+api/storage/logs/*
+!api/storage/logs/.gitignore
+api/bootstrap/cache/*
+!api/bootstrap/cache/.gitignore
+api/public/hot
+api/public/storage
+api/auth.json
+
+# NextJS (app/)
+app/node_modules/
+app/.next/
+app/out/
+app/build/
+app/dist/
+app/.env.local
+app/.env.development.local
+app/.env.test.local
+app/.env.production.local
+app/.vercel
+app/*.tsbuildinfo
+app/next-env.d.ts
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+pnpm-debug.log*
