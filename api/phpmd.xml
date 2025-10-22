@@ -1,0 +1,76 @@
+<?xml version="1.0"?>
+<ruleset name="Laravel PHPMD Ruleset"
+         xmlns="http://pmd.sf.net/ruleset/1.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://pmd.sf.net/ruleset/1.0.0 http://pmd.sf.net/ruleset_xml_schema.xsd"
+         xsi:noNamespaceSchemaLocation="http://pmd.sf.net/ruleset_xml_schema.xsd">
+    <description>
+        PHPMD ruleset for Laravel applications
+    </description>
+
+    <!-- Import all rules -->
+    <rule ref="rulesets/cleancode.xml">
+        <!-- Allow else expressions for readability -->
+        <exclude name="ElseExpression"/>
+        <!-- Allow static access (Laravel uses it extensively) -->
+        <exclude name="StaticAccess"/>
+    </rule>
+
+    <rule ref="rulesets/codesize.xml">
+        <!-- Customize complexity thresholds -->
+        <exclude name="CyclomaticComplexity"/>
+        <exclude name="NPathComplexity"/>
+        <exclude name="ExcessiveMethodLength"/>
+        <exclude name="ExcessiveClassLength"/>
+    </rule>
+
+    <!-- Custom cyclomatic complexity rule -->
+    <rule ref="rulesets/codesize.xml/CyclomaticComplexity">
+        <properties>
+            <property name="reportLevel" value="15"/>
+        </properties>
+    </rule>
+
+    <!-- Custom method length rule -->
+    <rule ref="rulesets/codesize.xml/ExcessiveMethodLength">
+        <properties>
+            <property name="minimum" value="150"/>
+        </properties>
+    </rule>
+
+    <!-- Custom class length rule -->
+    <rule ref="rulesets/codesize.xml/ExcessiveClassLength">
+        <properties>
+            <property name="minimum" value="1500"/>
+        </properties>
+    </rule>
+
+    <rule ref="rulesets/controversial.xml">
+        <!-- Laravel uses camelCase for methods -->
+        <exclude name="CamelCaseMethodName"/>
+    </rule>
+
+    <rule ref="rulesets/design.xml">
+        <!-- Allow many public methods (controllers, resources) -->
+        <exclude name="TooManyPublicMethods"/>
+        <!-- Allow many fields (models, DTOs) -->
+        <exclude name="TooManyFields"/>
+    </rule>
+
+    <rule ref="rulesets/naming.xml">
+        <!-- Laravel often has short variable names like $q for queries -->
+        <exclude name="ShortVariable"/>
+        <!-- Allow long variable names for clarity -->
+        <exclude name="LongVariable"/>
+    </rule>
+
+    <rule ref="rulesets/unusedcode.xml"/>
+
+    <!-- Exclude directories -->
+    <exclude-pattern>*/database/migrations/*</exclude-pattern>
+    <exclude-pattern>*/tests/*</exclude-pattern>
+    <exclude-pattern>*/vendor/*</exclude-pattern>
+    <exclude-pattern>*/storage/*</exclude-pattern>
+    <exclude-pattern>*/bootstrap/cache/*</exclude-pattern>
+    <exclude-pattern>*/public/*</exclude-pattern>
+</ruleset>
