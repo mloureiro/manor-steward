@@ -24,17 +24,17 @@
   },
   "lint-staged": {
     "apps/api/**/*.php": [
-      "docker-compose exec -T api ./vendor/bin/pint"
+      "bash -c 'docker-compose exec -T api ./vendor/bin/pint'"
     ],
     "**/*.md": [
       "npm run format:md"
     ],
     "apps/web/**/*.{js,jsx,ts,tsx}": [
-      "docker-compose exec -T app npm run lint:fix",
-      "docker-compose exec -T app npm run format"
+      "bash -c 'docker-compose exec -T app npm run lint:fix'",
+      "bash -c 'docker-compose exec -T app npm run format'"
     ],
     "apps/web/**/*.{json,css,scss}": [
-      "docker-compose exec -T app npm run format"
+      "bash -c 'docker-compose exec -T app npm run format'"
     ]
   }
 }

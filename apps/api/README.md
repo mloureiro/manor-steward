@@ -73,6 +73,15 @@ This API powers the hierarchical preference management system that enables luxur
 - Analytics on preference trends
 - Schema templates for multi-property efficiency
 
+### Primary Keys (NanoID)
+
+- Uses **12-character NanoIDs** instead of auto-increment integers
+- 72 bits of entropy (~1% collision at 10B entries)
+- Models use `HasNanoId` trait for automatic ID generation
+- Migrations: `$table->id()` creates NanoID columns by default
+- Pivot tables: Use `$table->autoIncrementId()` for traditional IDs
+- Foreign keys: Use `$table->foreignNanoId('column_name')`
+
 ---
 
 ## Quick Start
