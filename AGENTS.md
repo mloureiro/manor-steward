@@ -3,6 +3,7 @@
 ## MUST
 
 - **ALWAYS** run app/ and api/ commands run from the docker-compose (running outside might cause version issues)
+- changes **must** be tested -- api changes → test the endpoint; app → e2e flow
 
 ## Ideally
 
