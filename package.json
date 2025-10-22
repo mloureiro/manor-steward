@@ -22,14 +22,14 @@
   },
   "lint-staged": {
     "api/**/*.php": [
-      "cd api && ./vendor/bin/pint"
+      "docker-compose exec -T api ./vendor/bin/pint"
     ],
     "app/**/*.{js,jsx,ts,tsx}": [
-      "cd app && npm run lint:fix",
-      "cd app && npm run format"
+      "docker-compose exec -T app npm run lint:fix",
+      "docker-compose exec -T app npm run format"
     ],
     "app/**/*.{json,css,scss,md}": [
-      "cd app && npm run format"
+      "docker-compose exec -T app npm run format"
     ]
   }
 }
