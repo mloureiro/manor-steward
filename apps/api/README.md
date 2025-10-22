@@ -187,6 +187,203 @@ DB_PASSWORD=secret
 
 ---
 
+## Tests
+
+### Test Organization
+
+Tests follow the **domain-first structure**, organized alongside the feature code they test:
+
+```
+app/
+├── Auth/
+│   ├── Commands/
+│   ├── Controllers/
+│   ├── Handlers/
+│   ├── Requests/
+│   └── tests/
+│       └── features/           # Feature/integration tests
+│           ├── RegistrationTest.php
+│           ├── EmailVerificationTest.php
+│           └── RateLimitingTest.php
+├── Preferences/
+│   └── tests/
+│       └── features/
+└── Hotels/
+    └── tests/
+        └── features/
+```
+
+**Benefits:**
+
+- All related code (implementation + tests) lives together
+- Easy to find tests for a specific feature
+- Clear feature boundaries
+- Scales well as the application grows
+
+### Running Tests
+
+**Run all tests:**
+
+```bash
+docker-compose exec api php artisan test
+```
+
+**Run specific domain:**
+
+```bash
+docker-compose exec api php artisan test app/Auth/tests
+docker-compose exec api php artisan test app/Preferences/tests
+```
+
+**Run specific test file:**
+
+```bash
+docker-compose exec api php artisan test app/Auth/tests/features/RegistrationTest.php
+```
+
+**Run specific test method:**
+
+```bash
+docker-compose exec api php artisan test --filter=account_holder_can_register_with_valid_data
+```
+
+**Run with SQLite (faster):**
+
+```bash
+docker-compose exec api php artisan test --env=testing
+# Ensure phpunit.xml has DB_CONNECTION=sqlite configured
+```
+
+### PHPUnit Configuration
+
+The `phpunit.xml` is configured to **auto-discover all domain tests**:
+
+```xml
+<testsuites>
+    <testsuite name="Unit">
+        <directory>tests/Unit</directory>
+    </testsuite>
+    <testsuite name="Feature">
+        <directory>tests/Feature</directory>
+        <!-- Auto-discover all domain feature tests -->
+        <directory suffix="Test.php">app/*/tests/features</directory>
+    </testsuite>
+</testsuites>
+```
+
+**This means:**
+
+- No need to configure each domain separately
+- All `*Test.php` files in `app/*/tests/features/` are automatically included
+- New domains are automatically discovered
+
+### Test Structure
+
+**Feature Tests** (`app/*/tests/features/`):
+
+- Test HTTP endpoints and API behavior
+- Verify request/response structure
+- Test validation rules
+- Check database state after operations
+- Use `RefreshDatabase` trait for isolated test runs
+
+**Unit Tests** (future: `app/*/tests/unit/`):
+
+- Test individual classes/methods in isolation
+- Test business logic without HTTP/database
+- Mock dependencies
+
+### Test Conventions
+
+1. **Naming**: Use descriptive snake_case method names
+
+    ```php
+    public function account_holder_can_register_with_valid_data(): void
+    public function user_cannot_register_with_duplicate_email(): void
+    ```
+
+2. **Annotation**: Use `/** @test */` annotation for test methods
+
+3. **Structure**: Follow Arrange-Act-Assert pattern
+
+    ```php
+    // Arrange
+    $user = User::factory()->create();
+
+    // Act
+    $response = $this->postJson('/auth/register', [...]);
+
+    // Assert
+    $response->assertStatus(201);
+    $this->assertDatabaseHas('users', [...]);
+    ```
+
+4. **HTTP Assertions**: Use Laravel's fluent API
+
+    ```php
+    $response->assertStatus(200)
+        ->assertJsonStructure(['user' => ['id', 'email']])
+        ->assertJson(['message' => 'Success']);
+    ```
+
+5. **Database**: Verify both response AND database state
+
+    ```php
+    $response->assertStatus(201);
+    $this->assertDatabaseHas('users', ['email' => 'test@example.com']);
+    ```
+
+6. **Mocking**: Mock external services where appropriate
+    ```php
+    Event::fake();
+    Notification::fake();
+    ```
+
+### Test Prerequisites
+
+1. **Database Setup**:
+    - Tests use `RefreshDatabase` trait (runs migrations fresh each time)
+    - Lookup tables must be seeded in migrations
+    - No separate seeder needed for tests
+
+2. **Factories**: Ensure model factories support all required fields
+
+    ```php
+    User::factory()->create([
+        'type_id' => UserTypeEnum::ACCOUNT_HOLDER,
+        'status_id' => UserStatusEnum::PENDING,
+    ]);
+    ```
+
+3. **Configuration**:
+    - Test environment variables in `phpunit.xml`
+    - Sanctum configured for API authentication
+    - Mail/queue drivers set to `array` for testing
+
+### Writing New Tests
+
+When adding tests for a new feature:
+
+1. **Create test directory**: `app/YourFeature/tests/features/`
+2. **Extend TestCase**: `use Tests\TestCase`
+3. **Use RefreshDatabase**: `use RefreshDatabase;`
+4. **Test happy paths first**: Verify successful operations
+5. **Test validation**: All validation rules and error cases
+6. **Test edge cases**: Boundary conditions, race conditions
+7. **Test permissions**: Ensure authorization works correctly
+
+### Test-Driven Development (TDD)
+
+The recommended workflow:
+
+1. **Write failing tests** that define expected behavior
+2. **Run tests** to see them fail (confirms tests work)
+3. **Implement feature** to make tests pass
+4. **Refactor** while keeping tests green
+5. **Commit** when all tests pass
+
+---
+
 ## Next Steps
 
 For implementation planning and architecture decisions, see the main project README.

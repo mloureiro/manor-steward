@@ -10,6 +10,8 @@
         </testsuite>
         <testsuite name="Feature">
             <directory>tests/Feature</directory>
+            <!-- Auto-discover all domain feature tests -->
+            <directory suffix="Test.php">app/*/tests/features</directory>
         </testsuite>
     </testsuites>
     <source>
