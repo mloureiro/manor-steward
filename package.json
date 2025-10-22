@@ -4,17 +4,17 @@
   "private": true,
   "description": "ManorSteward monorepo with Laravel API and Next.js frontend",
   "workspaces": [
-    "app"
+    "apps/web"
   ],
   "scripts": {
     "prepare": "husky install",
     "format:md": "prettier --write",
-    "app:dev": "cd app && npm run dev",
-    "app:build": "cd app && npm run build",
-    "app:lint": "cd app && npm run lint",
-    "app:format": "cd app && npm run format",
-    "api:format": "cd api && composer format",
-    "api:test": "cd api && composer test:all",
+    "app:dev": "cd apps/web && npm run dev",
+    "app:build": "cd apps/web && npm run build",
+    "app:lint": "cd apps/web && npm run lint",
+    "app:format": "cd apps/web && npm run format",
+    "api:format": "cd apps/api && composer format",
+    "api:test": "cd apps/api && composer test:all",
     "lint-staged": "lint-staged"
   },
   "devDependencies": {
@@ -23,17 +23,17 @@
     "prettier": "^3.6.2"
   },
   "lint-staged": {
-    "api/**/*.php": [
+    "apps/api/**/*.php": [
       "docker-compose exec -T api ./vendor/bin/pint"
     ],
     "**/*.md": [
       "npm run format:md"
     ],
-    "app/**/*.{js,jsx,ts,tsx}": [
+    "apps/web/**/*.{js,jsx,ts,tsx}": [
       "docker-compose exec -T app npm run lint:fix",
       "docker-compose exec -T app npm run format"
     ],
-    "app/**/*.{json,css,scss}": [
+    "apps/web/**/*.{json,css,scss}": [
       "docker-compose exec -T app npm run format"
     ]
   }

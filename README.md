@@ -141,16 +141,17 @@ ManorSteward supports a hierarchical role system designed for multi-property lux
 
 ```text
 ManorSteward/
-├── api/              # Laravel API backend
-│   ├── app/          # Application code
-│   ├── config/       # Configuration files
-│   ├── database/     # Migrations and seeders
-│   ├── docker/       # Docker configuration (nginx, supervisor)
-│   └── routes/       # API routes
-├── app/              # Next.js web app
-│   ├── src/          # Source code
-│   │   └── app/      # App Router pages
-│   └── public/       # Static assets
+├── apps/             # Application services
+│   ├── api/          # Laravel API backend
+│   │   ├── app/      # Application code
+│   │   ├── config/   # Configuration files
+│   │   ├── database/ # Migrations and seeders
+│   │   ├── docker/   # Docker configuration (nginx, supervisor)
+│   │   └── routes/   # API routes
+│   └── web/          # Next.js web app
+│       ├── src/      # Source code
+│       │   └── app/  # App Router pages
+│       └── public/   # Static assets
 └── docker-compose.yml # Docker services configuration
 ```
 
@@ -187,8 +188,8 @@ Track preference trends, identify unmet needs, and discover opportunities for se
 
 **For detailed technical documentation:**
 
-- [Backend Architecture & API](./api/README.md)
-- [Web App Implementation](./app/README.md)
+- [Backend Architecture & API](./apps/api/README.md)
+- [Web App Implementation](./apps/web/README.md)
 
 ## Quick Start
 
@@ -214,7 +215,7 @@ docker-compose exec app npm install
 ```
 
 **Environment Configuration:**
-Edit `.env` for database credentials, ports, and API URLs. See detailed setup instructions in [api/README.md](./api/README.md) and [app/README.md](./app/README.md).
+Edit `.env` for database credentials, ports, and API URLs. See detailed setup instructions in [apps/api/README.md](./apps/api/README.md) and [apps/web/README.md](./apps/web/README.md).
 
 ## Development
 
@@ -234,5 +235,5 @@ docker-compose exec api php artisan migrate
 
 **Detailed development workflows, testing strategies, and architecture documentation:**
 
-- [Backend Development Guide](./api/README.md)
-- [Web App Development Guide](./app/README.md)
+- [Backend Development Guide](./apps/api/README.md)
+- [Web App Development Guide](./apps/web/README.md)

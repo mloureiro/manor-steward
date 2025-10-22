@@ -26,15 +26,15 @@ services:
   # Laravel API
   api:
     build:
-      context: ./api
+      context: ./apps/api
       dockerfile: Dockerfile
     container_name: manorsteward_api
     restart: unless-stopped
     working_dir: /var/www
     volumes:
-      - ./api:/var/www
-      - ./api/docker/nginx/nginx.conf:/etc/nginx/nginx.conf
-      - ./api/docker/nginx/conf.d:/etc/nginx/conf.d
+      - ./apps/api:/var/www
+      - ./apps/api/docker/nginx/nginx.conf:/etc/nginx/nginx.conf
+      - ./apps/api/docker/nginx/conf.d:/etc/nginx/conf.d
     ports:
       - "${API_PORT:-8000}:80"
     environment:
@@ -59,14 +59,14 @@ services:
   # NextJS App
   app:
     build:
-      context: ./app
+      context: ./apps/web
       dockerfile: Dockerfile
       target: development
     container_name: manorsteward_app
     restart: unless-stopped
     working_dir: /app
     volumes:
-      - ./app:/app
+      - ./apps/web:/app
       - /app/node_modules
       - /app/.next
     ports:
