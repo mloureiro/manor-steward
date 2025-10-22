@@ -8,6 +8,7 @@
   ],
   "scripts": {
     "prepare": "husky install",
+    "format:md": "prettier --write",
     "app:dev": "cd app && npm run dev",
     "app:build": "cd app && npm run build",
     "app:lint": "cd app && npm run lint",
@@ -18,17 +19,21 @@
   },
   "devDependencies": {
     "husky": "^8.0.0",
-    "lint-staged": "^15.0.0"
+    "lint-staged": "^15.0.0",
+    "prettier": "^3.6.2"
   },
   "lint-staged": {
     "api/**/*.php": [
       "docker-compose exec -T api ./vendor/bin/pint"
     ],
+    "**/*.md": [
+      "npm run format:md"
+    ],
     "app/**/*.{js,jsx,ts,tsx}": [
       "docker-compose exec -T app npm run lint:fix",
       "docker-compose exec -T app npm run format"
     ],
-    "app/**/*.{json,css,scss,md}": [
+    "app/**/*.{json,css,scss}": [
       "docker-compose exec -T app npm run format"
     ]
   }
