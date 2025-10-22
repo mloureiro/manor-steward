@@ -1,0 +1,35 @@
+{
+  "name": "manorsteward-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ManorSteward monorepo with Laravel API and Next.js frontend",
+  "workspaces": [
+    "app"
+  ],
+  "scripts": {
+    "prepare": "husky install",
+    "app:dev": "cd app && npm run dev",
+    "app:build": "cd app && npm run build",
+    "app:lint": "cd app && npm run lint",
+    "app:format": "cd app && npm run format",
+    "api:format": "cd api && composer format",
+    "api:test": "cd api && composer test:all",
+    "lint-staged": "lint-staged"
+  },
+  "devDependencies": {
+    "husky": "^8.0.0",
+    "lint-staged": "^15.0.0"
+  },
+  "lint-staged": {
+    "api/**/*.php": [
+      "cd api && ./vendor/bin/pint"
+    ],
+    "app/**/*.{js,jsx,ts,tsx}": [
+      "cd app && npm run lint:fix",
+      "cd app && npm run format"
+    ],
+    "app/**/*.{json,css,scss,md}": [
+      "cd app && npm run format"
+    ]
+  }
+}
