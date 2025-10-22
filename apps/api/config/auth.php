@@ -112,4 +112,19 @@ return [
 
     'password_timeout' => 10800,
 
+    /*
+    |--------------------------------------------------------------------------
+    | Email Verification
+    |--------------------------------------------------------------------------
+    |
+    | This value controls the expiration time (in minutes) for email
+    | verification links. After this time has passed, the verification
+    | link will no longer be valid.
+    |
+    */
+
+    'verification' => [
+        'expire' => 120, // 2 hours
+    ],
+
 ];
