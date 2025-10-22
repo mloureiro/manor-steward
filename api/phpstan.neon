@@ -1,0 +1,29 @@
+includes:
+    - vendor/nunomaduro/larastan/extension.neon
+
+parameters:
+    paths:
+        - app/
+        - config/
+        - database/
+        - routes/
+
+    # Level 5 is a good balance between strictness and practicality
+    # You can increase to level 6-9 as you fix issues
+    level: 5
+
+    ignoreErrors:
+        # Add specific errors to ignore if needed
+
+    excludePaths:
+        - database/migrations/*.php
+        - bootstrap/cache/*
+        - storage/*
+
+    # Check for missing typehints
+    checkMissingIterableValueType: false
+    checkGenericClassInNonGenericObjectType: false
+
+    # Laravel-specific rules
+    checkModelProperties: true
+    checkOctaneCompatibility: true
