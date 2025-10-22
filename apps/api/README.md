@@ -78,8 +78,45 @@ This API powers the hierarchical preference management system that enables luxur
 - Uses **12-character NanoIDs** instead of auto-increment integers
 - 72 bits of entropy (~1% collision at 10B entries)
 - Models use `HasNanoId` trait for automatic ID generation
-- Migrations: `$table->id()` and `$table->foreignId()` work as normal
-- Pivot tables: Use `$table->autoIncrementId()` for traditional IDs
+- Migrations: `$table->id()` for entity tables
+
+### Enum/Pivot/Lookup Table IDs
+
+**For deterministic enum-backed tables** (e.g., `user_types`, `user_statuses`):
+
+- Use **small positive integers** (`unsignedSmallInteger`)
+- Manually assigned IDs (1, 2, 3, etc.) that match PHP enum backing values
+- **Custom Blueprint Macros** (defined in `AppServiceProvider`):
+    - `$table->enumId()` - Creates primary key for enum/lookup tables
+    - `$table->foreignEnumId('column')` - Creates foreign key to enum tables
+
+**Example:**
+
+```php
+// Enum/lookup table
+Schema::create('user_types', function (Blueprint $table) {
+    $table->enumId(); // Creates: unsignedSmallInteger('id')->primary()
+    $table->string('value', 50)->unique();
+});
+
+DB::table('user_types')->insert([
+    ['id' => 1, 'value' => 'account_holder'],
+    ['id' => 2, 'value' => 'brand_admin'],
+]);
+
+// Entity table with foreign key
+Schema::create('users', function (Blueprint $table) {
+    $table->string('id', 12)->primary(); // NanoID
+    $table->foreignEnumId('type_id'); // Creates: unsignedSmallInteger('type_id')
+    $table->foreign('type_id')->references('id')->on('user_types');
+});
+```
+
+**Benefits:**
+
+- Deterministic IDs enable PHP enum backing (`UserTypeEnum::ACCOUNT_HOLDER = 1`)
+- Small storage footprint (2 bytes vs 8 bytes)
+- Semantic clarity in migrations
 
 ---
 
