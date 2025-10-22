@@ -47,6 +47,23 @@
         ],
         "post-create-project-cmd": [
             "@php artisan key:generate --ansi"
+        ],
+        "format": [
+            "vendor/bin/pint"
+        ],
+        "format:check": [
+            "vendor/bin/pint --test"
+        ],
+        "test:types": [
+            "vendor/bin/phpstan analyse --memory-limit=2G"
+        ],
+        "test:quality": [
+            "vendor/bin/phpmd app,config,database,routes text phpmd.xml"
+        ],
+        "test:all": [
+            "@format:check",
+            "@test:types",
+            "@test:quality"
         ]
     },
     "extra": {
