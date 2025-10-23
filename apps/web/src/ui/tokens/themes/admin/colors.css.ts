@@ -1,115 +1,125 @@
 /**
  * Admin Theme - Color Design Tokens
  * Cool, functional palette for backoffice/admin panel
+ * Semantic-first approach: primitives → semantics
  */
 
-export const colors = {
-  // Primary brand colors - blues for admin
-  primary: {
-    50: "#f0f9ff",
-    100: "#e0f2fe",
-    200: "#bae6fd",
-    300: "#7dd3fc",
-    400: "#38bdf8",
-    500: "#0ea5e9",
-    600: "#0284c7",
-    700: "#0369a1",
-    800: "#075985",
-    900: "#0c4a6e",
+// 1. PRIMITIVE COLORS (raw values - internal use only)
+const primitives = {
+  // Cool grays
+  gray: {
+    lightest: "#fafafa",
+    lighter: "#f5f5f5",
+    light: "#e5e5e5",
+    base: "#d4d4d4",
+    dark: "#a3a3a3",
+    darker: "#737373",
+    darkest: "#525252",
   },
 
-  // Neutral colors (cool grays)
-  neutral: {
-    50: "#fafafa",
-    100: "#f5f5f5",
-    200: "#e5e5e5",
-    300: "#d4d4d4",
-    400: "#a3a3a3",
-    500: "#737373",
-    600: "#525252",
-    700: "#404040",
-    800: "#262626",
-    900: "#171717",
+  // Primary blue
+  blue: {
+    subtle: "#e0f2fe",
+    light: "#7dd3fc",
+    base: "#0ea5e9",
+    dark: "#0284c7",
+    strong: "#0369a1",
   },
 
-  // Semantic colors
-  success: {
-    50: "#f0fdf4",
-    100: "#dcfce7",
-    200: "#bbf7d0",
-    300: "#86efac",
-    400: "#4ade80",
-    500: "#22c55e",
-    600: "#16a34a",
-    700: "#15803d",
-    800: "#166534",
-    900: "#14532d",
+  // Semantic primitives
+  successGreen: {
+    subtle: "#dcfce7",
+    base: "#22c55e",
+    strong: "#15803d",
   },
 
-  error: {
-    50: "#fef2f2",
-    100: "#fee2e2",
-    200: "#fecaca",
-    300: "#fca5a5",
-    400: "#f87171",
-    500: "#ef4444",
-    600: "#dc2626",
-    700: "#b91c1c",
-    800: "#991b1b",
-    900: "#7f1d1d",
+  errorRed: {
+    subtle: "#fee2e2",
+    base: "#ef4444",
+    strong: "#b91c1c",
   },
 
-  warning: {
-    50: "#fffbeb",
-    100: "#fef3c7",
-    200: "#fde68a",
-    300: "#fcd34d",
-    400: "#fbbf24",
-    500: "#f59e0b",
-    600: "#d97706",
-    700: "#b45309",
-    800: "#92400e",
-    900: "#78350f",
+  warningAmber: {
+    subtle: "#fef3c7",
+    base: "#f59e0b",
+    strong: "#b45309",
   },
 
-  info: {
-    50: "#eff6ff",
-    100: "#dbeafe",
-    200: "#bfdbfe",
-    300: "#93c5fd",
-    400: "#60a5fa",
-    500: "#3b82f6",
-    600: "#2563eb",
-    700: "#1d4ed8",
-    800: "#1e40af",
-    900: "#1e3a8a",
+  infoBlue: {
+    subtle: "#dbeafe",
+    base: "#3b82f6",
+    strong: "#1d4ed8",
   },
 
-  // Base colors
+  // Pure
   white: "#ffffff",
-  black: "#000000",
+  black: "#171717",
 } as const;
 
-// Semantic color mappings for admin theme
-export const semanticColors = {
+// 2. SEMANTIC COLORS (what you actually use in components)
+export const colors = {
+  // Backgrounds
   background: {
-    primary: colors.white,
-    secondary: colors.neutral[50],
-    tertiary: colors.neutral[100],
+    primary: primitives.white,
+    secondary: primitives.gray.lightest,
+    tertiary: primitives.gray.lighter,
+    overlay: "rgba(23, 23, 23, 0.8)", // Semi-transparent black
+    elevated: primitives.white, // For cards/modals
   },
+
+  // Foreground (text, icons)
   foreground: {
-    primary: colors.neutral[900],
-    secondary: colors.neutral[700],
-    tertiary: colors.neutral[500],
+    default: primitives.black, // Primary text
+    muted: "#404040", // Secondary text
+    subtle: primitives.gray.darker, // Tertiary text, placeholders
+    disabled: primitives.gray.dark, // Disabled state
   },
+
+  // Borders
   border: {
-    default: colors.neutral[200],
-    hover: colors.neutral[300],
-    focus: colors.primary[500],
+    default: primitives.gray.light,
+    muted: primitives.gray.lighter,
+    strong: primitives.gray.base,
+    focus: primitives.blue.base,
   },
+
+  // Surfaces (cards, panels)
+  surface: {
+    raised: primitives.white, // Elevated above background
+    sunken: primitives.gray.lightest, // Recessed below background
+  },
+
+  // Interactive elements (buttons, links, etc.)
   interactive: {
-    default: colors.primary[600],
-    hover: colors.primary[700],
-    active: colors.primary[800],
+    default: primitives.blue.base,
+    hover: primitives.blue.dark,
+    pressed: primitives.blue.strong,
+    disabled: primitives.gray.dark,
+  },
+
+  // Accent color (same as interactive for admin)
+  accent: {
+    default: primitives.blue.base,
+    subtle: primitives.blue.subtle,
+    strong: primitives.blue.strong,
+  },
+
+  // Semantic states
+  semantic: {
+    success: primitives.successGreen.base,
+    successSubtle: primitives.successGreen.subtle,
+    successStrong: primitives.successGreen.strong,
+
+    error: primitives.errorRed.base,
+    errorSubtle: primitives.errorRed.subtle,
+    errorStrong: primitives.errorRed.strong,
+
+    warning: primitives.warningAmber.base,
+    warningSubtle: primitives.warningAmber.subtle,
+    warningStrong: primitives.warningAmber.strong,
+
+    info: primitives.infoBlue.base,
+    infoSubtle: primitives.infoBlue.subtle,
+    infoStrong: primitives.infoBlue.strong,
   },
 } as const;

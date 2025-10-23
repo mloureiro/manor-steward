@@ -1,105 +1,126 @@
 /**
  * Luxury Theme - Color Design Tokens
  * Warm, sophisticated palette for user-facing experience
+ * Semantic-first approach: primitives → semantics
  */
 
-export const colors = {
-  // Primary brand colors - warm blacks and neutrals
-  primary: {
-    50: "#fafaf9",
-    100: "#f5f5f4",
-    200: "#e7e5e4",
-    300: "#d6d3d1",
-    400: "#a8a29e",
-    500: "#78716c",
-    600: "#57534e",
-    700: "#44403c",
-    800: "#292524",
-    900: "#1c1917",
+// 1. PRIMITIVE COLORS (raw values - internal use only)
+const primitives = {
+  // Warm neutrals (creams/beiges)
+  cream: {
+    lightest: "#fafaf9",
+    lighter: "#f5f1ed",
+    light: "#ede8e3",
+    base: "#e3ddd6",
+    dark: "#c9c3bb",
   },
 
-  // Warm neutral backgrounds (beiges/creams)
-  neutral: {
-    50: "#fafaf9",
-    100: "#f5f1ed", // Light warm cream
-    200: "#ede8e3", // Medium warm cream
-    300: "#e3ddd6",
-    400: "#c9c3bb",
-    500: "#a8a29e",
-    600: "#78716c",
-    700: "#57534e",
-    800: "#44403c",
-    900: "#292524",
+  // Warm blacks/grays
+  stone: {
+    light: "#a8a29e",
+    base: "#78716c",
+    dark: "#57534e",
+    darker: "#44403c",
+    darkest: "#292524",
   },
 
-  // Accent color - coral/red for interactions
-  accent: {
-    50: "#fef2f2",
-    100: "#fee2e2",
-    200: "#fecaca",
-    300: "#fca5a5",
-    400: "#f87171",
-    500: "#ef4444", // Primary accent
-    600: "#dc2626",
-    700: "#b91c1c",
-    800: "#991b1b",
-    900: "#7f1d1d",
+  // Accent - coral/red
+  coral: {
+    subtle: "#fee2e2",
+    light: "#fca5a5",
+    base: "#ef4444",
+    dark: "#dc2626",
+    strong: "#b91c1c",
   },
 
-  // Semantic colors (subtle versions)
-  success: {
-    50: "#f0fdf4",
-    100: "#dcfce7",
-    500: "#22c55e",
-    700: "#15803d",
+  // Semantic primitives
+  successGreen: {
+    subtle: "#dcfce7",
+    base: "#22c55e",
+    strong: "#15803d",
   },
 
-  error: {
-    50: "#fef2f2",
-    100: "#fee2e2",
-    500: "#ef4444",
-    700: "#b91c1c",
+  warningAmber: {
+    subtle: "#fef3c7",
+    base: "#f59e0b",
+    strong: "#b45309",
   },
 
-  warning: {
-    50: "#fffbeb",
-    100: "#fef3c7",
-    500: "#f59e0b",
-    700: "#b45309",
+  infoBlue: {
+    subtle: "#dbeafe",
+    base: "#3b82f6",
+    strong: "#1d4ed8",
   },
 
-  info: {
-    50: "#eff6ff",
-    100: "#dbeafe",
-    500: "#3b82f6",
-    700: "#1d4ed8",
-  },
-
-  // Base colors
+  // Pure
   white: "#ffffff",
   black: "#1c1917",
 } as const;
 
-// Semantic color mappings for luxury theme
-export const semanticColors = {
+// 2. SEMANTIC COLORS (what you actually use in components)
+export const colors = {
+  // Backgrounds
   background: {
-    primary: colors.white,
-    secondary: colors.neutral[100], // Light warm cream
-    tertiary: colors.neutral[200], // Medium warm cream
+    primary: primitives.white,
+    secondary: primitives.cream.lighter, // Light warm cream
+    tertiary: primitives.cream.light, // Medium warm cream
+    overlay: "rgba(28, 25, 23, 0.8)", // Semi-transparent black
+    elevated: primitives.white, // For cards/modals
   },
+
+  // Foreground (text, icons)
   foreground: {
-    primary: colors.black, // Deep warm black
-    secondary: colors.primary[700],
-    tertiary: colors.primary[500],
+    default: primitives.black, // Primary text
+    muted: primitives.stone.darker, // Secondary text
+    subtle: primitives.stone.base, // Tertiary text, placeholders
+    disabled: primitives.stone.light, // Disabled state
   },
+
+  // Borders
   border: {
-    default: colors.neutral[300],
-    hover: colors.neutral[400],
-    focus: colors.accent[500],
+    default: primitives.cream.base,
+    muted: primitives.cream.light,
+    strong: primitives.cream.dark,
+    focus: primitives.coral.base,
   },
+
+  // Surfaces (cards, panels)
+  surface: {
+    raised: primitives.white, // Elevated above background
+    sunken: primitives.cream.lightest, // Recessed below background
+  },
+
+  // Interactive elements (buttons, links, etc.)
   interactive: {
-    default: colors.black,
-    hover: colors.accent[500],
-    active: colors.accent[600],
+    default: primitives.black,
+    hover: primitives.coral.base,
+    pressed: primitives.coral.dark,
+    disabled: primitives.stone.light,
+  },
+
+  // Accent color
+  accent: {
+    default: primitives.coral.base,
+    subtle: primitives.coral.subtle,
+    strong: primitives.coral.strong,
+  },
+
+  // Semantic states
+  semantic: {
+    success: primitives.successGreen.base,
+    successSubtle: primitives.successGreen.subtle,
+    successStrong: primitives.successGreen.strong,
+
+    error: primitives.coral.base,
+    errorSubtle: primitives.coral.subtle,
+    errorStrong: primitives.coral.strong,
+
+    warning: primitives.warningAmber.base,
+    warningSubtle: primitives.warningAmber.subtle,
+    warningStrong: primitives.warningAmber.strong,
+
+    info: primitives.infoBlue.base,
+    infoSubtle: primitives.infoBlue.subtle,
+    infoStrong: primitives.infoBlue.strong,
   },
 } as const;
