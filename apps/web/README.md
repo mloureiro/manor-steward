@@ -22,9 +22,27 @@ This web app provides two distinct interfaces: an **Admin Panel** for managing p
 - **Vanilla Extract**: Type-safe CSS-in-TypeScript with zero runtime overhead
 - **Design Tokens**: All colors, spacing, typography defined as TypeScript objects
 - **Component Library**: Pre-styled components consume design tokens
-- **App Code**: Style-free—imports only design system components
+- **App Code**: Style-free—imports only UI components
 
-This approach ensures 100% style encapsulation with no ad-hoc CSS in the codebase. All styling decisions live in the design system layer, providing type safety and preventing CSS sprawl.
+This approach ensures 100% style encapsulation with no ad-hoc CSS in the codebase. All styling decisions live in the UI layer, providing type safety and preventing CSS sprawl.
+
+#### Dual-Theme Architecture
+
+The application supports two distinct visual themes:
+
+**Luxury Theme** (User-facing)
+
+- Warm, sophisticated color palette (creams, beiges, black, coral accents)
+- Serif fonts for headings/branding, elegant sans-serif for UI
+- Understated luxury aesthetic
+
+**Admin Theme** (Backoffice)
+
+- Cool, functional palette (grays, blues)
+- Modern sans-serif throughout
+- Efficient, clear interface
+
+Shared tokens (spacing, breakpoints, shadows, borders, z-index) ensure consistency across both themes.
 
 ---
 
