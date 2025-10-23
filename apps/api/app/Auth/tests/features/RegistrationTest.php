@@ -174,12 +174,7 @@ class RegistrationTest extends TestCase
         ]);
 
         $response->assertStatus(422)
-            ->assertJsonValidationErrors(['password'])
-            ->assertJson([
-                'errors' => [
-                    'password' => ['The password must contain at least one uppercase letter, one lowercase letter, one number, and one special character.'],
-                ],
-            ]);
+            ->assertJsonValidationErrors(['password']);
     }
 
     /** @test */

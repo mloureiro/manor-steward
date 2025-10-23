@@ -3,6 +3,7 @@
 namespace App\Auth\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rules\Password;
 
 class RegisterRequest extends FormRequest
 {
@@ -15,15 +16,7 @@ class RegisterRequest extends FormRequest
     {
         return [
             'email' => 'required|email|max:255|unique:users,email',
-            'password' => [
-                'required',
-                'string',
-                'min:8',
-                'regex:/[a-z]/',      // At least 1 lowercase
-                'regex:/[A-Z]/',      // At least 1 uppercase
-                'regex:/[0-9]/',      // At least 1 number
-                'regex:/[@$!%*?&#]/', // At least 1 special char
-            ],
+            'password' => ['required', Password::defaults()],
             'type' => 'required|string|in:account_holder,brand_admin',
         ];
     }
@@ -31,7 +24,6 @@ class RegisterRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'password.regex' => 'The password must contain at least one uppercase letter, one lowercase letter, one number, and one special character.',
             'type.in' => 'The selected type is invalid. Only account_holder and brand_admin can self-register.',
         ];
     }
