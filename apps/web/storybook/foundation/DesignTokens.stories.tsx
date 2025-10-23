@@ -7,8 +7,18 @@ import {
   ShadowDisplay,
   BorderRadiusDisplay,
 } from "./TokenDisplay";
-import * as luxuryTheme from "../../src/ui/tokens/themes/luxury";
-import * as adminTheme from "../../src/ui/tokens/themes/admin";
+import {
+  colors as luxuryColors,
+  fontFamily as luxuryFontFamily,
+  fontSize as luxuryFontSize,
+  fontWeight as luxuryFontWeight,
+} from "../../src/ui/tokens/themes/luxury";
+import {
+  colors as adminColors,
+  fontFamily as adminFontFamily,
+  fontSize as adminFontSize,
+  fontWeight as adminFontWeight,
+} from "../../src/ui/tokens/themes/admin";
 import { spacing, shadows, borderRadius, borderWidth } from "../../src/ui/tokens";
 
 const meta = {
@@ -37,14 +47,13 @@ export const LuxuryColors: Story = {
         accents, creating an elegant and understated aesthetic.
       </p>
 
-      <h3>Primary & Neutral Colors</h3>
-      <ColorGrid colors={luxuryTheme.colors.primary} title="Primary Scale" />
-      <ColorGrid colors={luxuryTheme.colors.neutral} title="Neutral Scale (Warm Creams)" />
+      <ColorGrid colors={luxuryColors.background} title="Background Colors" />
+      <ColorGrid colors={luxuryColors.foreground} title="Foreground Colors" />
+      <ColorGrid colors={luxuryColors.border} title="Border Colors" />
+      <ColorGrid colors={luxuryColors.interactive} title="Interactive Colors" />
+      <ColorGrid colors={luxuryColors.accent} title="Accent Colors" />
 
-      <h3>Accent Color</h3>
-      <ColorGrid colors={luxuryTheme.colors.accent} title="Accent Scale (Coral/Red)" />
-
-      <h3>Semantic Colors</h3>
+      <h3>Semantic States</h3>
       <div
         style={{
           display: "grid",
@@ -54,109 +63,25 @@ export const LuxuryColors: Story = {
         }}
       >
         <ColorSwatch
-          color={luxuryTheme.colors.success[500]}
+          color={luxuryColors.semantic.success}
           label="Success"
-          value={luxuryTheme.colors.success[500]}
+          value={luxuryColors.semantic.success}
         />
         <ColorSwatch
-          color={luxuryTheme.colors.error[500]}
+          color={luxuryColors.semantic.error}
           label="Error"
-          value={luxuryTheme.colors.error[500]}
+          value={luxuryColors.semantic.error}
         />
         <ColorSwatch
-          color={luxuryTheme.colors.warning[500]}
+          color={luxuryColors.semantic.warning}
           label="Warning"
-          value={luxuryTheme.colors.warning[500]}
+          value={luxuryColors.semantic.warning}
         />
         <ColorSwatch
-          color={luxuryTheme.colors.info[500]}
+          color={luxuryColors.semantic.info}
           label="Info"
-          value={luxuryTheme.colors.info[500]}
+          value={luxuryColors.semantic.info}
         />
-      </div>
-
-      <h3>Semantic Mappings</h3>
-      <p>These are the semantic color roles used in components:</p>
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fill, minmax(140px, 1fr))",
-          gap: "2rem",
-          marginBottom: "2rem",
-        }}
-      >
-        <div>
-          <h4 style={{ fontSize: "14px", fontWeight: 600, marginBottom: "0.5rem" }}>Background</h4>
-          <ColorSwatch
-            color={luxuryTheme.semanticColors.background.primary}
-            label="Primary"
-            value={luxuryTheme.semanticColors.background.primary}
-          />
-          <ColorSwatch
-            color={luxuryTheme.semanticColors.background.secondary}
-            label="Secondary"
-            value={luxuryTheme.semanticColors.background.secondary}
-          />
-          <ColorSwatch
-            color={luxuryTheme.semanticColors.background.tertiary}
-            label="Tertiary"
-            value={luxuryTheme.semanticColors.background.tertiary}
-          />
-        </div>
-        <div>
-          <h4 style={{ fontSize: "14px", fontWeight: 600, marginBottom: "0.5rem" }}>Foreground</h4>
-          <ColorSwatch
-            color={luxuryTheme.semanticColors.foreground.primary}
-            label="Primary"
-            value={luxuryTheme.semanticColors.foreground.primary}
-          />
-          <ColorSwatch
-            color={luxuryTheme.semanticColors.foreground.secondary}
-            label="Secondary"
-            value={luxuryTheme.semanticColors.foreground.secondary}
-          />
-          <ColorSwatch
-            color={luxuryTheme.semanticColors.foreground.tertiary}
-            label="Tertiary"
-            value={luxuryTheme.semanticColors.foreground.tertiary}
-          />
-        </div>
-        <div>
-          <h4 style={{ fontSize: "14px", fontWeight: 600, marginBottom: "0.5rem" }}>Border</h4>
-          <ColorSwatch
-            color={luxuryTheme.semanticColors.border.default}
-            label="Default"
-            value={luxuryTheme.semanticColors.border.default}
-          />
-          <ColorSwatch
-            color={luxuryTheme.semanticColors.border.hover}
-            label="Hover"
-            value={luxuryTheme.semanticColors.border.hover}
-          />
-          <ColorSwatch
-            color={luxuryTheme.semanticColors.border.focus}
-            label="Focus"
-            value={luxuryTheme.semanticColors.border.focus}
-          />
-        </div>
-        <div>
-          <h4 style={{ fontSize: "14px", fontWeight: 600, marginBottom: "0.5rem" }}>Interactive</h4>
-          <ColorSwatch
-            color={luxuryTheme.semanticColors.interactive.default}
-            label="Default"
-            value={luxuryTheme.semanticColors.interactive.default}
-          />
-          <ColorSwatch
-            color={luxuryTheme.semanticColors.interactive.hover}
-            label="Hover"
-            value={luxuryTheme.semanticColors.interactive.hover}
-          />
-          <ColorSwatch
-            color={luxuryTheme.semanticColors.interactive.active}
-            label="Active"
-            value={luxuryTheme.semanticColors.interactive.active}
-          />
-        </div>
       </div>
     </div>
   ),
@@ -178,10 +103,10 @@ export const AdminColors: Story = {
         and efficiency.
       </p>
 
-      <ColorGrid colors={adminTheme.colors.background} title="Background Colors" />
-      <ColorGrid colors={adminTheme.colors.foreground} title="Foreground Colors" />
-      <ColorGrid colors={adminTheme.colors.border} title="Border Colors" />
-      <ColorGrid colors={adminTheme.colors.interactive} title="Interactive Colors" />
+      <ColorGrid colors={adminColors.background} title="Background Colors" />
+      <ColorGrid colors={adminColors.foreground} title="Foreground Colors" />
+      <ColorGrid colors={adminColors.border} title="Border Colors" />
+      <ColorGrid colors={adminColors.interactive} title="Interactive Colors" />
 
       <h3>Semantic States</h3>
       <div
@@ -193,24 +118,24 @@ export const AdminColors: Story = {
         }}
       >
         <ColorSwatch
-          color={adminTheme.colors.semantic.success}
+          color={adminColors.semantic.success}
           label="Success"
-          value={adminTheme.colors.semantic.success}
+          value={adminColors.semantic.success}
         />
         <ColorSwatch
-          color={adminTheme.colors.semantic.error}
+          color={adminColors.semantic.error}
           label="Error"
-          value={adminTheme.colors.semantic.error}
+          value={adminColors.semantic.error}
         />
         <ColorSwatch
-          color={adminTheme.colors.semantic.warning}
+          color={adminColors.semantic.warning}
           label="Warning"
-          value={adminTheme.colors.semantic.warning}
+          value={adminColors.semantic.warning}
         />
         <ColorSwatch
-          color={adminTheme.colors.semantic.info}
+          color={adminColors.semantic.info}
           label="Info"
-          value={adminTheme.colors.semantic.info}
+          value={adminColors.semantic.info}
         />
       </div>
     </div>
@@ -235,21 +160,21 @@ export const LuxuryTypography: Story = {
       </p>
 
       <TypeSpecimen
-        family={luxuryTheme.fontFamily.serif}
+        family={luxuryFontFamily.serif}
         label="Serif (Headings & Branding)"
         size="32px"
         weight="600"
       />
 
       <TypeSpecimen
-        family={luxuryTheme.fontFamily.sans}
+        family={luxuryFontFamily.sans}
         label="Sans-serif (Body & UI)"
         size="16px"
         weight="400"
       />
 
       <TypeSpecimen
-        family={luxuryTheme.fontFamily.mono}
+        family={luxuryFontFamily.mono}
         label="Monospace (Code)"
         size="14px"
         weight="400"
@@ -257,52 +182,52 @@ export const LuxuryTypography: Story = {
 
       <h3>Type Scale</h3>
       <TypeSpecimen
-        family={luxuryTheme.fontFamily.serif}
+        family={luxuryFontFamily.serif}
         label="Display"
-        size={luxuryTheme.fontSize["6xl"]}
-        weight={luxuryTheme.fontWeight.light}
+        size={luxuryFontSize["6xl"]}
+        weight={luxuryFontWeight.light}
       />
       <TypeSpecimen
-        family={luxuryTheme.fontFamily.serif}
+        family={luxuryFontFamily.serif}
         label="H1"
-        size={luxuryTheme.fontSize["4xl"]}
-        weight={luxuryTheme.fontWeight.semibold}
+        size={luxuryFontSize["4xl"]}
+        weight={luxuryFontWeight.semibold}
       />
       <TypeSpecimen
-        family={luxuryTheme.fontFamily.serif}
+        family={luxuryFontFamily.serif}
         label="H2"
-        size={luxuryTheme.fontSize["3xl"]}
-        weight={luxuryTheme.fontWeight.semibold}
+        size={luxuryFontSize["3xl"]}
+        weight={luxuryFontWeight.semibold}
       />
       <TypeSpecimen
-        family={luxuryTheme.fontFamily.serif}
+        family={luxuryFontFamily.serif}
         label="H3"
-        size={luxuryTheme.fontSize["2xl"]}
-        weight={luxuryTheme.fontWeight.semibold}
+        size={luxuryFontSize["2xl"]}
+        weight={luxuryFontWeight.semibold}
       />
       <TypeSpecimen
-        family={luxuryTheme.fontFamily.sans}
+        family={luxuryFontFamily.sans}
         label="H4"
-        size={luxuryTheme.fontSize.xl}
-        weight={luxuryTheme.fontWeight.semibold}
+        size={luxuryFontSize.xl}
+        weight={luxuryFontWeight.semibold}
       />
       <TypeSpecimen
-        family={luxuryTheme.fontFamily.sans}
+        family={luxuryFontFamily.sans}
         label="Body"
-        size={luxuryTheme.fontSize.base}
-        weight={luxuryTheme.fontWeight.normal}
+        size={luxuryFontSize.base}
+        weight={luxuryFontWeight.normal}
       />
       <TypeSpecimen
-        family={luxuryTheme.fontFamily.sans}
+        family={luxuryFontFamily.sans}
         label="Body Small"
-        size={luxuryTheme.fontSize.sm}
-        weight={luxuryTheme.fontWeight.normal}
+        size={luxuryFontSize.sm}
+        weight={luxuryFontWeight.normal}
       />
       <TypeSpecimen
-        family={luxuryTheme.fontFamily.sans}
+        family={luxuryFontFamily.sans}
         label="Caption"
-        size={luxuryTheme.fontSize.xs}
-        weight={luxuryTheme.fontWeight.normal}
+        size={luxuryFontSize.xs}
+        weight={luxuryFontWeight.normal}
       />
     </div>
   ),
@@ -324,14 +249,14 @@ export const AdminTypography: Story = {
       </p>
 
       <TypeSpecimen
-        family={adminTheme.fontFamily.sans}
+        family={adminFontFamily.sans}
         label="Sans-serif (All Text)"
         size="16px"
         weight="400"
       />
 
       <TypeSpecimen
-        family={adminTheme.fontFamily.mono}
+        family={adminFontFamily.mono}
         label="Monospace (Code)"
         size="14px"
         weight="400"
@@ -339,46 +264,46 @@ export const AdminTypography: Story = {
 
       <h3>Type Scale</h3>
       <TypeSpecimen
-        family={adminTheme.fontFamily.sans}
+        family={adminFontFamily.sans}
         label="H1"
-        size={adminTheme.fontSize["4xl"]}
-        weight={adminTheme.fontWeight.bold}
+        size={adminFontSize["4xl"]}
+        weight={adminFontWeight.bold}
       />
       <TypeSpecimen
-        family={adminTheme.fontFamily.sans}
+        family={adminFontFamily.sans}
         label="H2"
-        size={adminTheme.fontSize["3xl"]}
-        weight={adminTheme.fontWeight.bold}
+        size={adminFontSize["3xl"]}
+        weight={adminFontWeight.bold}
       />
       <TypeSpecimen
-        family={adminTheme.fontFamily.sans}
+        family={adminFontFamily.sans}
         label="H3"
-        size={adminTheme.fontSize["2xl"]}
-        weight={adminTheme.fontWeight.semibold}
+        size={adminFontSize["2xl"]}
+        weight={adminFontWeight.semibold}
       />
       <TypeSpecimen
-        family={adminTheme.fontFamily.sans}
+        family={adminFontFamily.sans}
         label="H4"
-        size={adminTheme.fontSize.xl}
-        weight={adminTheme.fontWeight.semibold}
+        size={adminFontSize.xl}
+        weight={adminFontWeight.semibold}
       />
       <TypeSpecimen
-        family={adminTheme.fontFamily.sans}
+        family={adminFontFamily.sans}
         label="Body"
-        size={adminTheme.fontSize.base}
-        weight={adminTheme.fontWeight.normal}
+        size={adminFontSize.base}
+        weight={adminFontWeight.normal}
       />
       <TypeSpecimen
-        family={adminTheme.fontFamily.sans}
+        family={adminFontFamily.sans}
         label="Body Small"
-        size={adminTheme.fontSize.sm}
-        weight={adminTheme.fontWeight.normal}
+        size={adminFontSize.sm}
+        weight={adminFontWeight.normal}
       />
       <TypeSpecimen
-        family={adminTheme.fontFamily.sans}
+        family={adminFontFamily.sans}
         label="Caption"
-        size={adminTheme.fontSize.xs}
-        weight={adminTheme.fontWeight.normal}
+        size={adminFontSize.xs}
+        weight={adminFontWeight.normal}
       />
     </div>
   ),
@@ -525,11 +450,12 @@ export const card = style({
           overflow: "auto",
         }}
       >
-        {`import { luxuryTheme, adminTheme } from "@/ui/tokens";
+        {`import { colors as luxuryColors } from "@/ui/tokens/themes/luxury";
+import { colors as adminColors } from "@/ui/tokens/themes/admin";
 
 // Access theme-specific colors directly
-const luxuryAccent = luxuryTheme.colors.accent[500];
-const adminPrimary = adminTheme.colors.semantic.info;`}
+const luxuryAccent = luxuryColors.accent.default;
+const adminPrimary = adminColors.semantic.info;`}
       </pre>
     </div>
   ),
