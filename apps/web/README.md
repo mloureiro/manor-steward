@@ -10,9 +10,21 @@ This web app provides two distinct interfaces: an **Admin Panel** for managing p
 
 - **Framework**: Next.js 14 with App Router
 - **Language**: TypeScript
-- **Styling**: Tailwind CSS
+- **Styling**: Vanilla Extract + Radix UI
 - **Design**: Mobile-first, responsive
 - **Infrastructure**: Docker
+
+### Styling Approach
+
+**Vanilla Extract + Radix UI** for a design system-first architecture:
+
+- **Radix UI**: Headless, accessible UI primitives (unstyled components)
+- **Vanilla Extract**: Type-safe CSS-in-TypeScript with zero runtime overhead
+- **Design Tokens**: All colors, spacing, typography defined as TypeScript objects
+- **Component Library**: Pre-styled components consume design tokens
+- **App Code**: Style-free—imports only design system components
+
+This approach ensures 100% style encapsulation with no ad-hoc CSS in the codebase. All styling decisions live in the design system layer, providing type safety and preventing CSS sprawl.
 
 ---
 
