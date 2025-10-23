@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import "./globals.css";
+import { ThemeProvider } from "~/ui/ThemeProvider";
+import "~/ui/global.css";
 
 export const metadata: Metadata = {
   title: "ManorSteward",
@@ -13,7 +14,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <ThemeProvider theme="luxury">{children}</ThemeProvider>
+      </body>
     </html>
   );
 }
